@@ -1,18 +1,54 @@
 # Bulk Tracker
 
-A single-file React calorie and bulking tracker: photo and lookup food estimates,
-macro and micro tracking, a creatine streak, weight charting, and a 14 day calorie
-history. Treats the daily calorie goal as a floor to hit, not a ceiling.
+A calorie, macro and body weight tracker for people trying to gain weight. It
+treats the daily calorie goal as a floor to hit, not a ceiling to stay under.
+It installs on a phone like a native app and keeps its log on the device.
+Built by [Joseph Leung](https://josephleung-site.vercel.app).
 
-- App component: `CalorieTracker.jsx` (one component, default export, uses only
-  `react`, `lucide-react`, `recharts`).
-- Installable web app (PWA): the prebuilt static site lives in `docs/`.
+![Three phone screens with example data: the Today screen with a calorie ring and macro bars, the 14 day calorie chart, and the Log food menu](screenshots/app.png)
 
-The `docs/` folder is a ready-to-host Progressive Web App. Host it once, then add
-it to your home screen and it behaves like a native app (full screen, own icon,
-opens offline). The photo camera and gallery import work in any real mobile
-browser (they do NOT work inside the Claude artifact app, which sandboxes file
-and camera access).
+*Example data.*
+
+**Live:** [trackerformyself.vercel.app](https://trackerformyself.vercel.app)
+
+## What it does
+
+- **Log food four ways:** take a photo, pick one from the gallery, look an item
+  up by name, or type it in. The first three use an AI model to estimate
+  calories and nutrients, and you can edit the result before saving.
+- **Today:** a calorie ring, protein, carbs and fat against your own targets,
+  plus fibre, sugar, sodium and saturated fat.
+- **Pace and suggestions:** simple rules compare what you have eaten with the
+  time of day and point out what is low or high.
+- **Stats:** 14 days of calories against the goal, with each day's meals.
+- **Weight and creatine:** a weigh-in chart in pounds or kilograms, and a daily
+  creatine streak.
+- **Installable:** a service worker lets it open offline.
+
+## Stack
+
+React 19, Recharts and Lucide icons, bundled with esbuild into a static site.
+One Vercel serverless function (`api/messages.js`) forwards the AI requests to
+Claude or Gemini so the key stays off the client. No database and no accounts:
+the log lives in the browser's local storage.
+
+| Path | What it is |
+| --- | --- |
+| `CalorieTracker.jsx` | The whole app, one component file |
+| `src/main.jsx` | Mounts the app and registers the service worker |
+| `docs/` | The site that gets deployed, including the built `app.js` |
+| `api/messages.js` | The AI proxy |
+
+## Run it locally
+
+```bash
+npm install
+npm run build            # bundles into docs/app.js
+npx serve docs           # any static file server works
+```
+
+Photo and name estimates need the serverless function and a key (below).
+Everything else works without one.
 
 ## Run it on your phone with working photo AI (Vercel, recommended)
 
@@ -64,11 +100,13 @@ access. The photo estimate and name lookup use an AI API, which is a separate ke
 The easiest free key is Google Gemini (aistudio.google.com/apikey); set it as
 `GEMINI_API_KEY` in the Vercel setup above and the features work at no cost.
 
-## Rebuild the static site
+## Changing the page
 
-```bash
-npm install
-npm run build
-```
+Edit `docs/index.html` for the page title, description and sharing tags. If the
+site moves to another address, change it there and in `docs/robots.txt` and
+`docs/sitemap.xml`. After changing any file in `docs/`, raise the cache name in
+`docs/sw.js`, or phones that already installed the app keep the old version.
 
-This bundles `src/main.jsx` (which mounts `CalorieTracker.jsx`) into `docs/app.js`.
+## Credit
+
+Made by [Joseph Leung](https://josephleung-site.vercel.app).

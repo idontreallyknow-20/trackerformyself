@@ -1019,9 +1019,9 @@ export default function CalorieTracker() {
             <Utensils size={19} color="#fff" />
           </div>
           <div>
-            <div style={{ fontSize: 19, fontWeight: 800, color: C.ink, letterSpacing: -0.3 }}>
+            <h1 style={{ margin: 0, fontSize: 19, fontWeight: 800, color: C.ink, letterSpacing: -0.3 }}>
               Bulk Tracker
-            </div>
+            </h1>
             <div style={{ fontSize: 11, color: C.inkSoft }}>
               {new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}
             </div>
@@ -1774,6 +1774,13 @@ function GoalTab({ goal, setGoal, onClear }) {
             <Trash2 size={16} /> Clear all history
           </button>
         )}
+      </div>
+
+      <div style={{ fontSize: 12, color: C.inkSoft, textAlign: "center", padding: "2px 0 8px" }}>
+        Made by{" "}
+        <a href="https://josephleung-site.vercel.app" style={{ color: C.teal, fontWeight: 600 }}>
+          Joseph Leung
+        </a>
       </div>
     </div>
   );

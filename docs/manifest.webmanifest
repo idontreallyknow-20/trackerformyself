@@ -1,7 +1,7 @@
 {
   "name": "Bulk Tracker",
   "short_name": "Bulk",
-  "description": "Calorie and bulking tracker with photo estimates, macros, weight, and creatine streaks.",
+  "description": "Calorie and macro log for bulking, with photo estimates, body weight and a creatine streak.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
