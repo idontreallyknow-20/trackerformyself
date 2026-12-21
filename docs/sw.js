@@ -1,5 +1,5 @@
 /* Bulk Tracker service worker: cache the shell so the app opens offline. */
-const CACHE = "bulk-tracker-v1";
+const CACHE = "bulk-tracker-v2";
 const ASSETS = [
   "./",
   "./index.html",

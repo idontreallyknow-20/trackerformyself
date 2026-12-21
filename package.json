@@ -1,17 +1,17 @@
 {
   "name": "trackerformyself",
   "version": "1.0.0",
-  "description": "",
+  "description": "Installable calorie, macro and weight tracker for bulking",
   "main": "CalorieTracker.jsx",
   "scripts": {
     "build": "esbuild src/main.jsx --bundle --minify --define:process.env.NODE_ENV='\"production\"' --loader:.jsx=jsx --outfile=docs/app.js"
   },
   "repository": {
     "type": "git",
-    "url": "http://local_proxy@127.0.0.1:46155/git/idontreallyknow-20/trackerformyself"
+    "url": "git+https://github.com/idontreallyknow-20/trackerformyself.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Joseph Leung",
   "license": "ISC",
   "dependencies": {
     "esbuild": "^0.28.0",
